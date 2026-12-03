@@ -1,0 +1,160 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account profile for TravelPlanner AI.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "updatedAt"]
+    },
+    "SavedTrip": {
+      "title": "SavedTrip",
+      "description": "A personalized travel plan with recommendation score, budget estimate, and itinerary days.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "destinationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "destinationName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "country": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "durationDays": {
+          "type": "integer"
+        },
+        "travelers": {
+          "type": "integer"
+        },
+        "budgetTier": {
+          "type": "string",
+          "enum": ["backpacker", "balanced", "boutique", "luxury"]
+        },
+        "tripType": {
+          "type": "string",
+          "enum": ["friends", "family", "school", "solo", "couple", "corporate"]
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD", "INR"]
+        },
+        "estimatedTotalUsd": {
+          "type": "number"
+        },
+        "budgetLimitUsd": {
+          "type": "number"
+        },
+        "similarityScore": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["planning", "confirmed", "archived"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "itinerarySummary": {
+          "type": "array",
+          "description": "Bounded summary strings for each planned day (max 14 items)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "destinationId",
+        "destinationName",
+        "country",
+        "lat",
+        "lng",
+        "durationDays",
+        "travelers",
+        "budgetTier",
+        "tripType",
+        "currency",
+        "estimatedTotalUsd",
+        "budgetLimitUsd",
+        "similarityScore",
+        "status",
+        "notes",
+        "itinerarySummary",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user profile documents restricted to the owner."
+    },
+    "/trips/{tripId}": {
+      "schema": {
+        "$ref": "#/entities/SavedTrip"
+      },
+      "description": "User-owned saved travel plans and itineraries."
+    }
+  }
+}

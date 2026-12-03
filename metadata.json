@@ -1,0 +1,8 @@
+{
+  "name": "TravelPlanner AI",
+  "description": "Intelligent travel planning and destination recommendation platform with cosine similarity matching, AI itinerary generation, automated budget estimation, live weather, and interactive maps.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
